@@ -4,6 +4,7 @@ public import RamseyK5.SymQ6Helper
 public import RamseyK5.Cert.PsdT6_14
 public import RamseyK5.Cert.Aut6Disj0
 public import RamseyK5.Cert.Aut6Disj1
+import RamseyK5.Cert.SymQ6_12
 
 @[expose] public section
 

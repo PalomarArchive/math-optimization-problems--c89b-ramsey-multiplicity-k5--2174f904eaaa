@@ -1,6 +1,7 @@
 module
 
 public import RamseyK5.Cert.Tables
+import RamseyK5.Cert.PsdT02
 
 @[expose] public section
 

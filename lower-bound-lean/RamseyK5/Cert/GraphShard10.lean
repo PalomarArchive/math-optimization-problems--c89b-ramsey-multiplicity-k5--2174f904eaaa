@@ -2,6 +2,7 @@ module
 
 public import RamseyK5.Cert.FastTables
 public import RamseyK5.Cert.Canon8
+import RamseyK5.Cert.GraphShard8
 
 @[expose] public section
 

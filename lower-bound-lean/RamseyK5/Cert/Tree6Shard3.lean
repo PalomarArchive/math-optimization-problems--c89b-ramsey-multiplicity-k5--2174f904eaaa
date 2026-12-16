@@ -1,6 +1,7 @@
 module
 
 public import RamseyK5.Cert.TreeBase
+import RamseyK5.Cert.Tree6Shard1
 
 @[expose] public section
 

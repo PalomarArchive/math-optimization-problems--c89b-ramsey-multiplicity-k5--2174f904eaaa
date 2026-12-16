@@ -1,6 +1,7 @@
 module
 
 public import RamseyK5.Cert.TreeBase
+import RamseyK5.Cert.SymQ6_15
 
 @[expose] public section
 

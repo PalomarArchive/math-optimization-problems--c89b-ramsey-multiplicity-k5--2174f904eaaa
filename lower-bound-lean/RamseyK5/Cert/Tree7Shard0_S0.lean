@@ -1,7 +1,7 @@
 module
 
 public import RamseyK5.Cert.Canon8
-public import RamseyK5.Cert.Aut6Disj3_S2
+import RamseyK5.Cert.Tree6Shard2
 
 @[expose] public section
 
