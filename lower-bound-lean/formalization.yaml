@@ -4,19 +4,11 @@ version: "v0.4"
 project:
   name: "Flag-Algebra Lower Bound for the Ramsey Multiplicity Constant of K_5 (C_89b >= 152415 / 100000000)"
   description: >-
-    Standalone Init-only (zero Mathlib) Lean 4.36.0 formalization of an
-    independent exact integer 8-vertex flag-algebra sum-of-squares certificate
-    (87 PSD matrix blocks across root sizes 0, 2, 4, 6; exhaustive 8-vertex
-    graph coverage proved via a checked inductive one-vertex extension tree
-    with vertex-relabeling and optional colour-swap witnesses; fused bit-packed
-    evaluation on all 6,178 canonical representatives covering all 12,346
-    unlabelled 8-vertex graphs) proving a finite-n lower bound with an O(1/n)
-    error term and the eventual asymptotic bound
-    C_89b >= 152415 / 100000000 = 0.00152415. While 0.00152415 exceeds the
-    6-decimal printed endpoint 0.001524 in Theorem 1.2 of
-    Parczyk-Pokutta-Spiegel-Szabo (2024), priority for the exact numerical
-    bound relative to the unrounded earlier PPSS certificate c_5.json is
-    unresolved here.
+    Lean 4.36.0 formalization using only Init that verifies an 8-vertex
+    flag-algebra sum-of-squares certificate (87 integer Gram-factorized PSD
+    blocks, inductive extension-tree coverage by 6,178 canonical
+    representatives) to prove a finite-n O(1/n) lower bound and the eventual
+    rational asymptotic bound C_89b >= 152415 / 100000000 = 0.00152415.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -40,10 +32,7 @@ sources:
     location: "Journal of Symbolic Logic 72 (2007), no. 4, 1239-1282"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: >-
-      Introduces the flag-algebra sum-of-squares framework adapted here to
-      construct and verify an independent exact integer 8-vertex PSD certificate
-      in Init-only Lean 4.36.0 proving C_89b >= 152415 / 100000000.
+    note: "Flag-algebra sum-of-squares framework adapted here."
   - title: "New Ramsey multiplicity bounds and search heuristics"
     authors:
       - "Olaf Parczyk"
@@ -56,12 +45,22 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Theorem 1.2 establishes 0.001524 < c_5 < 0.001708 using flag algebras
-      for the lower bound. This repository provides an independent exact
-      integer 8-vertex certificate proving C_89b >= 0.00152415; while this
-      exceeds the printed 6-decimal endpoint 0.001524, priority for the exact
-      numerical bound relative to the unrounded PPSS companion certificate
-      c_5.json is unresolved here because c_5.json is not inspected or compared.
+      Theorem 1.2 establishes 0.001524 < c_5 < 0.001708 (arXiv:2206.04036),
+      with companion certificate archived at doi:10.5281/zenodo.6364588. Exact
+      comparison against the archived unrounded PPSS certificate has not been
+      performed here.
+  - title: "Companion data for New Ramsey multiplicity bounds and search heuristics"
+    authors:
+      - "Olaf Parczyk"
+      - "Sebastian Pokutta"
+      - "Christoph Spiegel"
+      - "Tibor Szabó"
+    id: "doi:10.5281/zenodo.6364588"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.6364588"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Archived PPSS flag-algebra certificate; unrounded bound not compared against 152415 / 100000000 here."
   - title: "Optimization Problems: Constant 89b (Ramsey multiplicity constant of K_5)"
     contributors:
       - name: "Terence Tao"
@@ -82,9 +81,8 @@ related_formalizations: []
 status:
   scope: >-
     Proves C89bRamseyK5.ramsey_k5_lower_bound in Solution.lean using Lean 4.36.0
-    Init only (no Mathlib, no additional axioms, zero sorry in Solution.lean and
-    its imports; Challenge.lean retains one intentional sorry placeholder for
-    Comparator checking).
+    Init only (zero sorry in Solution.lean and its imports; Challenge.lean
+    retains one Comparator placeholder sorry).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -106,13 +104,11 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        AI assistance was used for the Init-only Lean 4 formalization of
-        finite-n averaging, the checked canonical extension-tree coverage
-        proof, fused bit-packed representative-graph evaluation, and sharded
-        Kronecker-packed PSD verification bridges. Separately, offline
-        deterministic scripts performed the 8-vertex flag-algebra SDP
-        optimization and exact integer Gram factorization Q = L L^T (search
-        scripts not included).
+        AI assistance was used for the Lean 4 formalization of finite-n
+        averaging, the canonical extension-tree coverage proof, bit-packed
+        representative evaluation, and sharded Kronecker-packed PSD bridges.
+        Offline scripts (not included) generated the 8-vertex SDP solution and
+        integer Gram factorizations Q = L L^T.
 
 fidelity:
   divergences: >-
@@ -127,4 +123,3 @@ alignment:
       lean: "C89bRamseyK5.ramsey_k5_lower_bound"
       module: "Solution"
       status: "proved"
-      note: "Proves both a finite-n O(1/n) lower bound (with existential C_err) for all n >= 8 and eventual rational asymptotic lower bounds below 152415/100000000."
