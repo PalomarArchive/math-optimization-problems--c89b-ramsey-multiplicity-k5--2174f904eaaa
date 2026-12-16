@@ -1,6 +1,6 @@
 module
 
-public import RamseyK5.Cert.TreeBase
+public import RamseyK5.Cert.Tree6All
 public import RamseyK5.Cert.Tree7Shard0
 public import RamseyK5.Cert.Tree7Shard1
 public import RamseyK5.Cert.Tree7Shard2

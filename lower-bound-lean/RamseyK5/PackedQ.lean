@@ -336,5 +336,120 @@ theorem evalBlock_lower_bound_of_packedKronecker {n : Nat} (hn8 : 8 ≤ n) (c : 
       exact hchk
   · cases hchk
 
+def checkKroneckerPsdSlice (Bbits r S Qbits QShift csz nf start len : Nat)
+    (fwdList qRows : List Nat) : Bool :=
+  if decide (0 < r) && decide (0 < csz) && decide (0 < S) &&
+     decide (r * ((2 * S) * (2 * S)) < 2 ^ Bbits) &&
+     decide (fwdList.length == nf) && decide (qRows.length == nf) then
+    match validateFwdRows Bbits r S fwdList with
+    | none => false
+    | some (revList, sumList) =>
+      let fuel := nf + 1
+      let stride := 2 ^ (2 * r * Bbits)
+      let revChunks := (splitChunks csz fuel revList).map (packBase stride)
+      let sumChunks := splitChunks csz fuel sumList
+      checkPackedKroneckerRows Bbits r S Qbits QShift revChunks sumChunks
+        ((fwdList.drop start).take len)
+        ((sumList.drop start).take len)
+        ((qRows.drop start).take len)
+  else false
+
+private theorem list_take_append_drop_take {α : Type} (xs : List α) (a b : Nat) :
+    xs.take a ++ (xs.drop a).take b = xs.take (a + b) := by
+  induction a generalizing xs with
+  | zero => simp
+  | succ a ih =>
+    cases xs with
+    | nil => simp
+    | cons x xs' =>
+      simp only [List.take_succ_cons, List.drop_succ_cons, List.cons_append, Nat.succ_add]
+      exact congrArg (x :: ·) (ih xs')
+
+private theorem checkPackedKroneckerRows_append (Bbits r S Qbits QShift : Nat)
+    (revChunks : List Nat) (sumChunks : List (List Int))
+    (ps1 ps2 : List Nat) (ss1 ss2 : List Int) (qs1 qs2 : List Nat)
+    (hps : ps1.length = ss1.length) (hpq : ps1.length = qs1.length) :
+    checkPackedKroneckerRows Bbits r S Qbits QShift revChunks sumChunks
+      (ps1 ++ ps2) (ss1 ++ ss2) (qs1 ++ qs2) =
+    (checkPackedKroneckerRows Bbits r S Qbits QShift revChunks sumChunks ps1 ss1 qs1 &&
+     checkPackedKroneckerRows Bbits r S Qbits QShift revChunks sumChunks ps2 ss2 qs2) := by
+  induction ps1 generalizing ss1 qs1 with
+  | nil =>
+    cases ss1 with
+    | nil =>
+      cases qs1 with
+      | nil => simp [checkPackedKroneckerRows]
+      | cons _ _ => simp at hpq
+    | cons _ _ => simp at hps
+  | cons p ps1' ih =>
+    cases ss1 with
+    | nil => simp at hps
+    | cons s ss1' =>
+      cases qs1 with
+      | nil => simp at hpq
+      | cons q qs1' =>
+        simp only [List.cons_append, checkPackedKroneckerRows]
+        split
+        · exact ih ss1' qs1' (by simp at hps; exact hps) (by simp at hpq; exact hpq)
+        · rfl
+
+theorem checkKroneckerPsdSlice_join (Bbits r S Qbits QShift csz nf start len1 len2 : Nat)
+    (fwdList qRows : List Nat)
+    (h1 : checkKroneckerPsdSlice Bbits r S Qbits QShift csz nf start len1 fwdList qRows = true)
+    (h2 : checkKroneckerPsdSlice Bbits r S Qbits QShift csz nf (start + len1) len2 fwdList qRows = true) :
+    checkKroneckerPsdSlice Bbits r S Qbits QShift csz nf start (len1 + len2) fwdList qRows = true := by
+  unfold checkKroneckerPsdSlice at h1 h2 ⊢
+  split at h1
+  · rename_i hcond
+    simp only [hcond, ↓reduceIte] at h2 ⊢
+    simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hcond
+    obtain ⟨⟨⟨⟨⟨_hr, _hcsz⟩, _hS⟩, _hB⟩, hfwd_len⟩, hq_len⟩ := hcond
+    cases hv : validateFwdRows Bbits r S fwdList with
+    | none => rw [hv] at h1; cases h1
+    | some rs =>
+      rcases rs with ⟨revList, sumList⟩
+      rw [hv] at h1 h2
+      dsimp only at h1 h2 ⊢
+      have ⟨_, hsum_len, _⟩ := validateFwdRows_spec Bbits r S fwdList revList sumList hv
+      have hsp : ∀ {α : Type} (xs : List α),
+          (xs.drop start).take (len1 + len2) =
+            (xs.drop start).take len1 ++ (xs.drop (start + len1)).take len2 := by
+        intro α xs
+        rw [← list_take_append_drop_take (xs.drop start) len1 len2, List.drop_drop]
+      rw [hsp fwdList, hsp sumList, hsp qRows]
+      rw [checkPackedKroneckerRows_append]
+      · simp [h1, h2]
+      · simp [List.length_take, List.length_drop, hfwd_len, hsum_len]
+      · simp [List.length_take, List.length_drop, hfwd_len, hq_len]
+  · cases h1
+
+theorem checkKroneckerPsdPacked_of_full_slice (Bbits r S Qbits QShift csz nf : Nat)
+    (fwdList qRows : List Nat)
+    (h : checkKroneckerPsdSlice Bbits r S Qbits QShift csz nf 0 nf fwdList qRows = true) :
+    checkKroneckerPsdPacked Bbits r S Qbits QShift csz nf fwdList qRows = true := by
+  unfold checkKroneckerPsdSlice at h
+  unfold checkKroneckerPsdPacked
+  split at h
+  · rename_i hcond
+    simp only [hcond, ↓reduceIte]
+    simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hcond
+    obtain ⟨⟨⟨⟨⟨_hr, _hcsz⟩, _hS⟩, _hB⟩, hfwd_len⟩, hq_len⟩ := hcond
+    cases hv : validateFwdRows Bbits r S fwdList with
+    | none => rw [hv] at h; cases h
+    | some rs =>
+      rcases rs with ⟨revList, sumList⟩
+      rw [hv] at h
+      dsimp only at h ⊢
+      have ⟨_, hsum_len, _⟩ := validateFwdRows_spec Bbits r S fwdList revList sumList hv
+      have hf : (fwdList.drop 0).take nf = fwdList := by
+        simp [List.take_of_length_le (by omega : fwdList.length ≤ nf)]
+      have hs : (sumList.drop 0).take nf = sumList := by
+        simp [List.take_of_length_le (by omega : sumList.length ≤ nf)]
+      have hq : (qRows.drop 0).take nf = qRows := by
+        simp [List.take_of_length_le (by omega : qRows.length ≤ nf)]
+      rw [hf, hs, hq] at h
+      exact h
+  · cases h
+
 end C89bRamseyK5
 end

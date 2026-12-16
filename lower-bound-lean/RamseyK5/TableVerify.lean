@@ -380,5 +380,97 @@ theorem isPerm6Bool_sound {ρ : List Nat} (h : isPerm6Bool ρ = true) : ρ ∈ a
   | 0, _ | 1, _ | 2, _ | 3, _ | 4, _ | 5, _ => simp
   | _ + 6, hlt => omega
 
+def perm6Code (ρ : List Nat) : Nat :=
+  match ρ with
+  | [a, b, c, d, e, f] => ((((a * 6 + b) * 6 + c) * 6 + d) * 6 + e) * 6 + f
+  | _ => 0
+
+def isStrictIncCodeAux (prev : Nat) : List (List Nat) → Bool
+  | [] => true
+  | x :: xs =>
+    let c := perm6Code x
+    decide (prev < c) && isStrictIncCodeAux c xs
+
+def isStrictIncCode : List (List Nat) → Bool
+  | [] => true
+  | x :: xs => isStrictIncCodeAux (perm6Code x) xs
+
+private theorem isStrictIncCodeAux_gt (prev : Nat) (xs : List (List Nat))
+    (h : isStrictIncCodeAux prev xs = true) :
+    ∀ y ∈ xs, prev < perm6Code y := by
+  induction xs generalizing prev with
+  | nil => intro _ hy; cases hy
+  | cons x xs ih =>
+    unfold isStrictIncCodeAux at h
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+    intro y hy
+    rcases List.mem_cons.mp hy with rfl | hmem
+    · exact h.1
+    · exact Nat.lt_trans h.1 (ih (perm6Code x) h.2 y hmem)
+
+theorem isStrictIncCode_nodup (xs : List (List Nat))
+    (h : isStrictIncCode xs = true) : xs.Nodup := by
+  induction xs with
+  | nil => exact List.nodup_nil
+  | cons x xs ih =>
+    unfold isStrictIncCode at h
+    refine List.nodup_cons.mpr ⟨?_, ?_⟩
+    · intro hmem
+      have hlt := isStrictIncCodeAux_gt (perm6Code x) xs h x hmem
+      exact Nat.lt_irrefl _ hlt
+    · cases xs with
+      | nil => exact List.nodup_nil
+      | cons y ys =>
+        unfold isStrictIncCodeAux at h
+        simp only [Bool.and_eq_true] at h
+        exact ih h.2
+
+def checkAut6DisjList (activeIdx : Nat → Nat) (rm τ : Nat) :
+    List (List Nat) → List (List Nat) → Bool
+  | [], _ => true
+  | ρ :: ps, as =>
+    let idx := activeIdx (relabel6 rm ρ)
+    if idx < 78 then
+      if idx == τ then
+        match as with
+        | [] => false
+        | a :: as' => (a == ρ) && checkAut6DisjList activeIdx rm τ ps as'
+      else false
+    else
+      checkAut6DisjList activeIdx rm τ ps as
+
+theorem checkAut6DisjList_sound (activeIdx : Nat → Nat) (rm τ : Nat)
+    (ps as : List (List Nat))
+    (h : checkAut6DisjList activeIdx rm τ ps as = true) :
+    ∀ ρ ∈ ps, activeIdx (relabel6 rm ρ) < 78 →
+      activeIdx (relabel6 rm ρ) = τ ∧ ρ ∈ as := by
+  induction ps generalizing as with
+  | nil => intro _ hρ; cases hρ
+  | cons p ps' ih =>
+    unfold checkAut6DisjList at h
+    dsimp only at h
+    split at h
+    · rename_i hlt
+      split at h
+      · rename_i heq
+        have heq' : activeIdx (relabel6 rm p) = τ := beq_iff_eq.mp heq
+        cases as with
+        | nil => cases h
+        | cons a as' =>
+          simp only [Bool.and_eq_true, beq_iff_eq] at h
+          intro ρ hρ hρlt
+          rcases List.mem_cons.mp hρ with rfl | hmem
+          · refine ⟨heq', ?_⟩
+            rw [← h.1]
+            exact List.mem_cons_self
+          · have hrec := ih as' h.2 ρ hmem hρlt
+            exact ⟨hrec.1, List.mem_cons_of_mem a hrec.2⟩
+      · cases h
+    · rename_i hnlt
+      intro ρ hρ hρlt
+      rcases List.mem_cons.mp hρ with rfl | hmem
+      · exact absurd hρlt hnlt
+      · exact ih as h ρ hmem hρlt
+
 end C89bRamseyK5
 end

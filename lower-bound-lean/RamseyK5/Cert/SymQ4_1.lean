@@ -2,6 +2,7 @@ module
 
 public import RamseyK5.Cert.SymTables
 public import RamseyK5.Cert.PsdT4_1
+public import RamseyK5.Cert.Tree7Shard15_S2
 
 @[expose] public section
 

@@ -479,10 +479,14 @@ theorem haut6_fn : ∀ τ, τ < 78 → aut6Fn τ = aut6Arr.getD τ [] := by
   intro τ hτ
   have hlt : τ < ((List.range 156).map aut6Fn).length := by simp; omega
   rw [aut6Arr, toArray_getD_any, list_getD_eq_getElem _ τ hlt, List.getElem_map, List.getElem_range]
-theorem haut6_nd_fn : ∀ τ, τ < 156 → (aut6Fn τ).Nodup := by decide +kernel
+theorem haut6_nd_chk : (List.range 156).all (fun τ => isStrictIncCode (aut6Fn τ)) = true := by decide +kernel
+theorem haut6_nd_fn : ∀ τ, τ < 156 → (aut6Fn τ).Nodup :=
+  fun τ hτ => isStrictIncCode_nodup (aut6Fn τ) (List.all_eq_true.mp haut6_nd_chk τ (List.mem_range.mpr hτ))
 theorem haut6_sub_chk : (List.range 156).all (fun τ => (aut6Fn τ).all isPerm6Bool) = true := by decide +kernel
 theorem haut6_sub_fn : ∀ τ, τ < 156 → ∀ ρ ∈ aut6Fn τ, ρ ∈ allPerms6 := fun τ hτ ρ hρ => isPerm6Bool_sound (List.all_eq_true.mp (List.all_eq_true.mp haut6_sub_chk τ (List.mem_range.mpr hτ)) ρ hρ)
-theorem haut6_fix_fn : ∀ τ, τ < 156 → ∀ ρ ∈ aut6Fn τ, relabel6 (rootMask6Fn τ) ρ = rootMask6Fn τ := by decide +kernel
+theorem haut6_fix_chk : (List.range 156).all (fun τ => (aut6Fn τ).all (fun ρ => relabel6 (rootMask6Fn τ) ρ == rootMask6Fn τ)) = true := by decide +kernel
+theorem haut6_fix_fn : ∀ τ, τ < 156 → ∀ ρ ∈ aut6Fn τ, relabel6 (rootMask6Fn τ) ρ = rootMask6Fn τ :=
+  fun τ hτ ρ hρ => beq_iff_eq.mp (List.all_eq_true.mp (List.all_eq_true.mp haut6_fix_chk τ (List.mem_range.mpr hτ)) ρ hρ)
 theorem aut6Arr_getD (τ : Nat) (hτ : τ < 156) : aut6Arr.getD τ [] = aut6Fn τ := by
   have hlt : τ < ((List.range 156).map aut6Fn).length := by simp; omega
   rw [aut6Arr, toArray_getD_any, list_getD_eq_getElem _ τ hlt, List.getElem_map, List.getElem_range]

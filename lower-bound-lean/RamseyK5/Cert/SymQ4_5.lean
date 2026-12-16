@@ -2,6 +2,7 @@ module
 
 public import RamseyK5.Cert.SymTables
 public import RamseyK5.Cert.PsdT4_5
+public import RamseyK5.Cert.SymQ4_2
 
 @[expose] public section
 

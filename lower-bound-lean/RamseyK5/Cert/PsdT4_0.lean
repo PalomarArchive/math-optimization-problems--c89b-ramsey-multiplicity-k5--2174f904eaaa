@@ -574,7 +574,6 @@ def b4_0_qRow (i : Nat) : Nat :=
 theorem b4_0_rowFn_chk : (b4_0_qRows.length == 272) && checkRowFnAux b4_0_qRow 0 b4_0_qRows = true := by decide +kernel
 theorem b4_0_qRows_len : b4_0_qRows.length = 272 := (checkRowFn_sound 272 b4_0_qRow b4_0_qRows b4_0_rowFn_chk).1
 theorem b4_0_qRow_eq : ∀ i, i < 272 → b4_0_qRow i = b4_0_qRows.getD i 0 := (checkRowFn_sound 272 b4_0_qRow b4_0_qRows b4_0_rowFn_chk).2
-theorem b4_0_psd_chk : checkKroneckerPsdPacked 64 272 21455972 64 288230376151711744 32 272 b4_0_fwd b4_0_qRows = true := by decide +kernel
 
 end C89bRamseyK5.Cert
 end

@@ -4,14 +4,19 @@ version: "v0.4"
 project:
   name: "Flag-Algebra Lower Bound for the Ramsey Multiplicity Constant of K_5 (C_89b >= 152415 / 100000000)"
   description: >-
-    Standalone Init-only (zero Mathlib) Lean 4.36.0 formalization of an exact
-    integer 8-vertex flag-algebra sum-of-squares certificate (87 PSD matrix
-    blocks across root sizes 0, 2, 4, 6; evaluated on 6,178 isomorphism and
-    colour-swap representatives covering all 12,346 unlabelled 8-vertex graphs)
-    proving a finite-n lower bound with an O(1/n) error term and the
-    eventual asymptotic bound C_89b >= 152415 / 100000000 = 0.00152415
-    (consistent with and refining the 6-decimal printed bound 0.001524 in
-    Theorem 1.2 of Parczyk-Pokutta-Spiegel-Szabo 2024).
+    Standalone Init-only (zero Mathlib) Lean 4.36.0 formalization of an
+    independent exact integer 8-vertex flag-algebra sum-of-squares certificate
+    (87 PSD matrix blocks across root sizes 0, 2, 4, 6; exhaustive 8-vertex
+    graph coverage proved via a checked inductive one-vertex extension tree
+    with vertex-relabeling and optional colour-swap witnesses; fused bit-packed
+    evaluation on all 6,178 canonical representatives covering all 12,346
+    unlabelled 8-vertex graphs) proving a finite-n lower bound with an O(1/n)
+    error term and the eventual asymptotic bound
+    C_89b >= 152415 / 100000000 = 0.00152415. While 0.00152415 exceeds the
+    6-decimal printed endpoint 0.001524 in Theorem 1.2 of
+    Parczyk-Pokutta-Spiegel-Szabo (2024), priority for the exact numerical
+    bound relative to the unrounded earlier PPSS certificate c_5.json is
+    unresolved here.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -27,15 +32,18 @@ classification:
     - "90C22"
 
 sources:
-  - title: "Exact integer 8-vertex flag-algebra lower bound C_89b >= 0.00152415 for the Ramsey multiplicity of K_5"
+  - title: "Flag algebras"
     authors:
-      - "G. Du"
-    type: "original-proof"
-    relationship: "other"
-    author_endorsement: "participated"
+      - "Alexander A. Razborov"
+    id: "doi:10.2178/jsl/1203350785"
+    type: "paper"
+    location: "Journal of Symbolic Logic 72 (2007), no. 4, 1239-1282"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
     note: >-
-      87-block exact integer Gram-factorized flag-algebra certificate and
-      Init-only Lean 4.36.0 formalization establishing C_89b >= 0.00152415.
+      Introduces the flag-algebra sum-of-squares framework adapted here to
+      construct and verify an independent exact integer 8-vertex PSD certificate
+      in Init-only Lean 4.36.0 proving C_89b >= 152415 / 100000000.
   - title: "New Ramsey multiplicity bounds and search heuristics"
     authors:
       - "Olaf Parczyk"
@@ -49,9 +57,11 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Theorem 1.2 establishes 0.001524 < c_5 < 0.001708 using flag algebras
-      for the lower bound; this repository independently formalizes an 8-vertex
-      certificate proving C_89b >= 0.00152415 (without unrounded comparison
-      against the original PPSS c_5.json certificate).
+      for the lower bound. This repository provides an independent exact
+      integer 8-vertex certificate proving C_89b >= 0.00152415; while this
+      exceeds the printed 6-decimal endpoint 0.001524, priority for the exact
+      numerical bound relative to the unrounded PPSS companion certificate
+      c_5.json is unresolved here because c_5.json is not inspected or compared.
   - title: "Optimization Problems: Constant 89b (Ramsey multiplicity constant of K_5)"
     contributors:
       - name: "Terence Tao"
@@ -97,8 +107,9 @@ automation:
     - method: "agent"
       prompting_notes: >-
         AI assistance was used for the Init-only Lean 4 formalization of
-        finite-n averaging, fused bit-packed representative-graph evaluation,
-        and Kronecker-packed PSD verification bridges. Separately, offline
+        finite-n averaging, the checked canonical extension-tree coverage
+        proof, fused bit-packed representative-graph evaluation, and sharded
+        Kronecker-packed PSD verification bridges. Separately, offline
         deterministic scripts performed the 8-vertex flag-algebra SDP
         optimization and exact integer Gram factorization Q = L L^T (search
         scripts not included).
