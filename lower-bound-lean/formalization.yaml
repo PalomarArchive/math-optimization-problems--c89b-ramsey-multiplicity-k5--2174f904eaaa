@@ -30,7 +30,7 @@ sources:
     type: "original-proof"
     relationship: "other"
     author_endorsement: "participated"
-    note: "First presentation of this 8-vertex, 87-block integer Gram-factorized flag-algebra certificate and its Lean 4.36.0 proof establishing C_89b >= 152415 / 100000000 = 0.00152415."
+    note: "First presentation of this repository's 8-vertex, 87-block integer Gram-factorized flag-algebra certificate and its Lean 4.36.0 proof establishing C_89b >= 152415 / 100000000 = 0.00152415. Originality is limited to this certificate and Lean development; the exact unrounded archived PPSS certificate has not been compared at full precision, so numerical priority remains unresolved."
   - title: "Flag algebras"
     authors:
       - "Alexander A. Razborov"
