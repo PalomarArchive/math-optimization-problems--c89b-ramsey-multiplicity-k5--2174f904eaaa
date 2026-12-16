@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Flag-Algebra Lower Bound for the Ramsey Multiplicity Constant of K_5 (C_89b >= 152415 / 100000000)"
+  description: >-
+    Standalone Init-only (zero Mathlib) Lean 4.36.0 formalization of an exact
+    integer 8-vertex flag-algebra sum-of-squares certificate (87 PSD matrix
+    blocks across root sizes 0, 2, 4, 6; evaluated on 6,178 isomorphism and
+    colour-swap representatives covering all 12,346 unlabelled 8-vertex graphs)
+    proving a finite-n lower bound with an O(1/n) error term and the
+    eventual asymptotic bound C_89b >= 152415 / 100000000 = 0.00152415
+    (consistent with and refining the 6-decimal printed bound 0.001524 in
+    Theorem 1.2 of Parczyk-Pokutta-Spiegel-Szabo 2024).
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05D10"
+    - "90C22"
+
+sources:
+  - title: "Exact integer 8-vertex flag-algebra lower bound C_89b >= 0.00152415 for the Ramsey multiplicity of K_5"
+    authors:
+      - "G. Du"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      87-block exact integer Gram-factorized flag-algebra certificate and
+      Init-only Lean 4.36.0 formalization establishing C_89b >= 0.00152415.
+  - title: "New Ramsey multiplicity bounds and search heuristics"
+    authors:
+      - "Olaf Parczyk"
+      - "Sebastian Pokutta"
+      - "Christoph Spiegel"
+      - "Tibor Szabó"
+    id: "doi:10.1007/s10208-024-09675-6"
+    type: "paper"
+    location: "https://doi.org/10.1007/s10208-024-09675-6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 1.2 establishes 0.001524 < c_5 < 0.001708 using flag algebras
+      for the lower bound; this repository independently formalizes an 8-vertex
+      certificate proving C_89b >= 0.00152415 (without unrounded comparison
+      against the original PPSS c_5.json certificate).
+  - title: "Optimization Problems: Constant 89b (Ramsey multiplicity constant of K_5)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/89b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/89b.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem definition and public ledger of lower and upper bounds for constant 89b (C_89b)."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves C89bRamseyK5.ramsey_k5_lower_bound in Solution.lean using Lean 4.36.0
+    Init only (no Mathlib, no additional axioms, zero sorry in Solution.lean and
+    its imports; Challenge.lean retains one intentional sorry placeholder for
+    Comparator checking).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  main_results:
+    - declaration: "C89bRamseyK5.ramsey_k5_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI assistance was used for the Init-only Lean 4 formalization of
+        finite-n averaging, fused bit-packed representative-graph evaluation,
+        and Kronecker-packed PSD verification bridges. Separately, offline
+        deterministic scripts performed the 8-vertex flag-algebra SDP
+        optimization and exact integer Gram factorization Q = L L^T (search
+        scripts not included).
+
+fidelity:
+  divergences: >-
+    The asymptotic lower bound is expressed using eventual rational inequalities
+    for all symmetric two-colourings of K_n (without formalizing real numbers or
+    existence of the real-valued limit C_89b in Init-only Lean).
+
+alignment:
+  namespace: "C89bRamseyK5"
+  statements:
+    - source: "Ramsey multiplicity lower bound for K_5 (C_89b >= 152415 / 100000000)"
+      lean: "C89bRamseyK5.ramsey_k5_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves both a finite-n O(1/n) lower bound (with existential C_err) for all n >= 8 and eventual rational asymptotic lower bounds below 152415/100000000."
