@@ -24,15 +24,22 @@ classification:
     - "90C22"
 
 sources:
+  - title: "Original 8-vertex flag-algebra integer certificate for C_89b >= 152415 / 100000000"
+    authors:
+      - "G. Du"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: "First presentation of this 8-vertex, 87-block integer Gram-factorized flag-algebra certificate and its Lean 4.36.0 proof establishing C_89b >= 152415 / 100000000 = 0.00152415."
   - title: "Flag algebras"
     authors:
       - "Alexander A. Razborov"
     id: "doi:10.2178/jsl/1203350785"
     type: "paper"
     location: "Journal of Symbolic Logic 72 (2007), no. 4, 1239-1282"
-    relationship: "adapts"
+    relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Flag-algebra sum-of-squares framework adapted here."
+    note: "Introduces the flag-algebra sum-of-squares framework used as mathematical background for this certificate."
   - title: "New Ramsey multiplicity bounds and search heuristics"
     authors:
       - "Olaf Parczyk"
@@ -41,15 +48,11 @@ sources:
       - "Tibor Szabó"
     id: "doi:10.1007/s10208-024-09675-6"
     type: "paper"
-    location: "https://doi.org/10.1007/s10208-024-09675-6"
+    location: "Foundations of Computational Mathematics 25 (2025), 1777-1814 (published online 2024)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Theorem 1.2 establishes 0.001524 < c_5 < 0.001708 (arXiv:2206.04036),
-      with companion certificate archived at doi:10.5281/zenodo.6364588. Exact
-      comparison against the archived unrounded PPSS certificate has not been
-      performed here.
-  - title: "Companion data for New Ramsey multiplicity bounds and search heuristics"
+    note: "Catalog label PPSS2024; Theorem 1.2 establishes 0.001524 < c_5 < 0.001708 (arXiv:2206.04036), with companion data at doi:10.5281/zenodo.6364588."
+  - title: "New Ramsey Multiplicity Bounds"
     authors:
       - "Olaf Parczyk"
       - "Sebastian Pokutta"
@@ -60,7 +63,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.6364588"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Archived PPSS flag-algebra certificate; unrounded bound not compared against 152415 / 100000000 here."
+    note: "Companion Zenodo archive for PPSS (v4 record doi:10.5281/zenodo.6602512). The exact unrounded archived PPSS certificate has not been compared with 152415 / 100000000 here."
   - title: "Optimization Problems: Constant 89b (Ramsey multiplicity constant of K_5)"
     contributors:
       - name: "Terence Tao"
